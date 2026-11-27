@@ -9,29 +9,31 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux",
-    "dist:mac": "electron-builder --mac",
+    "dist": "npm run proteger && electron-builder",
+    "dist:win": "npm run proteger && electron-builder --win",
+    "dist:linux": "npm run proteger && electron-builder --linux",
+    "dist:mac": "npm run proteger && electron-builder --mac",
     "voz:instalar": "node voz/instalar.js",
-    "voz:teste": "node voz/instalar.js --teste"
+    "voz:teste": "node voz/instalar.js --teste",
+    "proteger": "node scripts/proteger.js"
   },
   "devDependencies": {
     "electron": "^44.4.5",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "javascript-obfuscator": "^4.1.1"
   },
   "build": {
     "appId": "com.andraus.cronicas",
     "productName": "Crônicas",
-    "files": [
-      "main.js",
-      "preload.js",
-      "src/**/*",
-      "renderer/**/*",
-      "package.json"
-    ],
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.ico"
     },
     "linux": {
@@ -42,11 +44,28 @@
       "target": "dmg"
     },
     "directories": {
-      "buildResources": "build"
+      "app": "dist-protegido/app",
+      "buildResources": "build",
+      "output": "dist"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Crônicas",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "uninstallDisplayName": "Crônicas",
+      "language": "1046",
+      "installerLanguages": [
+        "pt_BR"
+      ]
     },
     "extraResources": [
       {
@@ -57,6 +76,21 @@
           "CronicasVoz.csproj"
         ]
       }
-    ]
+    ],
+    "files": [
+      "**/*"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "artifactName": "Cronicas-Setup-${version}.${ext}",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": true
+    }
   }
 }

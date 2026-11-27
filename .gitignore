@@ -5,3 +5,4 @@ __pycache__/
 voz/publish/
 voz/CronicasVoz/bin/
 voz/CronicasVoz/obj/
+dist-protegido/

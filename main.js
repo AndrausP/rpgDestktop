@@ -69,6 +69,7 @@ function criarJanela() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      devTools: !app.isPackaged, // instalado: sem F12/inspetor
     },
   });
   Menu.setApplicationMenu(null);
@@ -88,7 +89,7 @@ function criarJanela() {
   win.on('maximize', avisarMax);
   win.on('unmaximize', avisarMax);
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-  if (process.argv.includes('--dev')) win.webContents.openDevTools({ mode: 'detach' });
+  if (!app.isPackaged && process.argv.includes('--dev')) win.webContents.openDevTools({ mode: 'detach' });
   // links externos abrem no navegador
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/.test(url)) shell.openExternal(url);

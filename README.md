@@ -10,7 +10,7 @@ App desktop (Electron) para jogar RPG solo com um Mestre de IA. Tem ficha, inven
 npm install
 npm start          # ou dê dois cliques em Iniciar.bat (Windows) / iniciar.sh
 npm run dev        # abre com DevTools
-npm run dist:win   # gera instalador .exe em dist/
+npm run dist:win   # ofusca o código (scripts/proteger.js) + gera o instalador .exe em dist/
 ```
 
 Precisa de Node 18+.
